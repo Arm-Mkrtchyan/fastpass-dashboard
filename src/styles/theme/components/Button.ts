@@ -100,10 +100,9 @@ export default defineStyleConfig({
     'popover-btn': {
       fontFamily: 'Montserrat, sans-serif',
       fontWeight: '500',
-      color: 'gray.300',
-      bgColor: 'gray.700',
-      border: '1px solid',
-      borderColor: 'gray.600',
+      color: 'gray.600',
+      bgColor: 'gray.120',
+      border: 'none',
       rounded: '2.4rem',
       h: '4rem',
       display: 'flex',
@@ -111,23 +110,15 @@ export default defineStyleConfig({
       alignItems: 'center',
       fontSize: '1.4rem',
       _hover: {
-        bgColor: 'gray.800',
-        borderColor: 'gray.400'
+        bgColor: 'gray.150',
       },
       _active: {
-        bgColor: 'gray.800',
-        borderColor: 'gray.400',
-        _hover: {
-          borderColor: 'gray.400'
-        }
+        bgColor: 'gray.150',
       },
       _focus: {
         boxShadow: 'none',
-        bgColor: 'gray.800',
-        borderColor: 'gray.400',
-        _hover: {
-          borderColor: 'gray.400'
-        }
+        bgColor: 'gray.150',
+        outline: 'none',
       }
     },
     'magenta-secondary': {
@@ -161,7 +152,47 @@ export default defineStyleConfig({
           borderColor: 'gray.400'
         }
       }
-    }
+    },
+    'wallet': {
+      w: 'full',
+      minH: '12rem',
+      display: 'flex',
+      outline: 'none',
+      flexDirection: 'column',
+      justifyContent:'center',
+      borderRadius: '.4rem',
+      border: '1px solid',
+      borderColor: 'gray.150',
+      backgroundColor: 'rgba(255,255,255, .3)',
+      _hover: {
+        borderColor: 'magenta.400',
+      }
+    },
+    'filled': {
+      backgroundColor: 'magenta.500',
+      borderColor: 'magenta.500',
+      color: 'white',
+      _hover: {
+        backgroundColor: 'magenta.450',
+        borderColor: 'magenta.450',
+      }
+    },
+    'login': {
+      backgroundColor: 'blue.350',
+      border: 'none',
+      color: 'white',
+      w: '100%',
+      h: '4rem',
+      _hover: {
+        backgroundColor: 'blue.300',
+      },
+      _disabled: {
+        opacity: 0.8,
+        _hover: {
+          backgroundColor: 'blue.350!important',
+        },
+      }
+    },
   },
   defaultProps: {
     size: 'md'

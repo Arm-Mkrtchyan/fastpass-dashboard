@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Text,Image, HStack, Box } from '@chakra-ui/react'
+import { Button, Text, Image, HStack, Box } from '@chakra-ui/react'
 import { useConnect } from "wagmi";
 
 import connectWalletSquare from '@/assets/connectWalletSquare.svg'
@@ -36,14 +36,15 @@ function Connect() {
 
   return (
     <Box mt={ 4 } p='1rem 3rem' textAlign='center'>
-      <HStack spacing="2rem">
+      <HStack spacing="2rem" flexDirection={ { sm: 'row', base: 'column' } }>
         { connectors.map(connector => {
           const isMetamask = connector.id === CONNECTORS_IDS.METAMASK;
           return (
             <Button
               aria-label={ `Connect with ${ isMetamask ? 'metamask' : 'wallet connect' }` }
               h='auto'
-              p='4rem'
+              p='2rem'
+              gap='0.6rem'
               key={ connector.id }
               variant="wallet"
               borderColor={ activeConnector.id === connector.id ? 'magenta.400' : 'gray.150' }
@@ -64,6 +65,7 @@ function Connect() {
         variant='filled'
         mt='3rem'
         onClick={ handleConnect }
+        p='2rem'
         isLoading={ status === CONNECTION_STATE.INITIALIZING }
       >
         Connect Wallet

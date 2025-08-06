@@ -1,35 +1,30 @@
 import {
   Box,
-  Flex,
-  Link
 } from '@chakra-ui/react'
+import { BaseSearch, ConnectWalletBtn } from "@/components";
+import { POPUP_TITLES, POPUP_TYPES } from "@/utils/constants";
+import { usePopup } from "@/providers/popupProvider";
+import { Navbar } from "@/components/navbar.tsx";
 
 export const Header = () => {
-
+  const { openPopup } = usePopup()
+  const handleOpenConnect = () => {
+    openPopup(POPUP_TYPES.CONNECT_WALLET, POPUP_TITLES[POPUP_TYPES.CONNECT_WALLET])
+  }
   return (
     <Box
-      zIndex={ 5000 }
-      position="fixed"
       as="header"
-      w="full"
+      w="100vw"
       borderStyle={ 'solid' }
-
-      // h={{ base: HEADER_SIZE.mobile, md: HEADER_SIZE.desktop }}
       py={ { base: '1.2rem', md: '1.6rem' } }
       px={ '4rem' }
+      display='flex'
+      justifyContent='space-between'
+      alignItems='center'
     >
-      <Flex
-        minH={ '4rem' }
-        maxW={ {
-          base: 'calc(1352px + 2rem)',
-          '4xl': 'max(calc(1352px + 2rem), 90vw)'
-        } }
-        justify="space-between"
-        margin="0 auto"
-        align={ 'center' }
-      >
-  header
-      </Flex>
+      {/*<BaseSearch/>*/}
+      <Navbar/>
+      <ConnectWalletBtn/>
     </Box>
   )
 }

@@ -11,7 +11,7 @@ import {
 } from '@chakra-ui/react'
 import Connect from '@/components/popup/connect'
 import Error from '@/components/popup/error'
-import { POPUP_TYPE } from "@/utils/constants";
+import { POPUP_TYPES } from "@/utils/constants";
 import Warning from "@/components/popup/warning";
 import Loading from "@/components/popup/loading";
 import { usePopup } from "@/providers/popupProvider";
@@ -35,13 +35,13 @@ function Popup() {
 
   const renderContent = () => {
     switch (popupType) {
-      case POPUP_TYPE.ERROR:
+      case POPUP_TYPES.ERROR:
         return <Error {...(popupData as any)} />
-      case POPUP_TYPE.CONNECT_WALLET:
+      case POPUP_TYPES.CONNECT_WALLET:
         return <Connect {...(popupData as any)} />
-      case POPUP_TYPE.WARNING:
+      case POPUP_TYPES.WARNING:
         return <Warning {...(popupData as any)} />
-      case POPUP_TYPE.LOADING:
+      case POPUP_TYPES.LOADING:
         return <Loading {...(popupData as any)} />
       default:
         return <div>Unknown popup type</div>
@@ -67,7 +67,7 @@ function Popup() {
         p="2.4rem"
         borderRadius="2.4rem"
         // bg={gray10_gray700}
-        backgroundColor="#14141F80"
+        backgroundColor="white"
         backdropFilter="blur(20px)"
         boxShadow="0 0.33px 7.91px -0.33px #0000002E"
 

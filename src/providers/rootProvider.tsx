@@ -1,6 +1,6 @@
 import { JSX, type ReactNode } from 'react'
 import {
-  TanStackQueryProvider,
+  TanStackQueryProvider, TokenProvider,
   WagmiProvider
 } from '@/providers'
 import Popup from "@/components/popup";
@@ -17,10 +17,12 @@ export const RootProvider: ({ children }: RootProviderProps) => JSX.Element = (
   return (
     <WagmiProvider>
       <TanStackQueryProvider>
-        <PopupProvider>
-          { children }
-          <Popup/>
-        </PopupProvider>
+        <TokenProvider>
+          <PopupProvider>
+            { children }
+            <Popup/>
+          </PopupProvider>
+        </TokenProvider>
       </TanStackQueryProvider>
     </WagmiProvider>
   )

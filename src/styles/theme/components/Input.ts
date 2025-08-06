@@ -37,18 +37,39 @@ export default defineStyleConfig({
         border: '1px solid transparent',
         boxShadow: 'none',
         borderRadius: '0.8rem ',
-        bgColor: 'gray.700',
-        color: 'white',
+        bgColor: 'gray.50',
+        color: 'gray.800',
         py: '1.2rem',
         px: '1.4rem',
         _placeholder: {
-          color: 'gray.400'
+          color: 'gray.600'
         },
         _invalid: {
           borderColor: 'red.400'
         },
         _focus: {
           borderColor: 'gray.400'
+        }
+      }
+    }),
+    login: () => ({
+      field: {
+        border: '1px solid',
+        borderColor: 'gray.200',
+        boxShadow: 'none',
+        borderRadius: '2.6rem ',
+        bgColor: 'white',
+        color: 'gray.800',
+        py: '1.2rem',
+        px: '1.4rem',
+        _placeholder: {
+          color: 'blue.200'
+        },
+        _invalid: {
+          borderColor: 'red.400'
+        },
+        _focus: {
+          borderColor: 'gray.250'
         }
       }
     })

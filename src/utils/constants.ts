@@ -6,19 +6,26 @@ export const HORIZON_CHAIN_ID = 2552
 
 export const METAMASK_DOWNLOAD_URL = 'https://metamask.io/download/'
 
+export const API_URL = 'https://fapi.ftnscan.com'
+
+export const HISTORY_ENDPOINT = '/admin/checkin-history'
+
+export const CHECKIN_ENDPOINT = '/checkin'
+
 export const ZERO_ADDRESS = '0x0000000000000000000000000000000000000000'
 
 export const API_REVALIDATION_BASE_TIME = 60 * 1_000
 
 export const ROUTE_PATHS = {
-  SCANNER: '/',
+  SCANNER: '/scan',
+  LOGIN: '/',
   HISTORY: '/history',
 }
 
 export const QUERY_KEYS_FACTORY = {
-  FETCH_EVENTS: (filterBy: string) => ['fetch-events', filterBy],
-  FETCH_EVENT: (eventAddress: AddressType) => ['fetch-event', eventAddress],
-  FETCH_TICKETS: (userAddress: AddressType) => ['fetch-tickets', userAddress]
+  CHECK_USER_ADDRESS: (userAddress: AddressType) => ['check-user-address', userAddress],
+  GET_HISTORY: (userAddress: AddressType) => ['get-history', userAddress],
+  CHECKIN_TICKET: (userAddress: AddressType) => ['checkin-ticket', userAddress]
 }
 
 export const WHITE_LIST_OF_RESET_QUERY = []
@@ -31,11 +38,16 @@ export const CONNECTION_STATE = {
   FAILED: 'failed' as const
 }
 
-export const POPUP_TYPE = {
+export const POPUP_TYPES = {
   ERROR: 'error',
   CONNECT_WALLET: 'connect',
   WARNING: 'warning',
   LOADING: 'loading',
+}
+
+
+export const POPUP_TITLES: Record<string, string> = {
+  [POPUP_TYPES.CONNECT_WALLET]: 'Connect Wallet',
 }
 
 export enum ConnectorsWithTypes {

@@ -1,15 +1,17 @@
 import { JSX, useEffect, useRef, useState } from 'react';
-import {BrowserMultiFormatReader} from '@zxing/browser';
+import { Flex, Image } from '@chakra-ui/react'
+import { BrowserMultiFormatReader } from '@zxing/browser';
+import scanFrame from '@/assets/scan_frame.png'
 
 type QRScannerProps = {
   onSuccess: (scannedData: string) => void;
 };
 
-const QRScanner: ({ onSuccess }: { onSuccess: any }) => JSX.Element = ({ onSuccess }) => {
-  const videoRef = useRef<HTMLVideoElement>(null);
+const QRScanner: ({ onSuccess }: QRScannerProps) => JSX.Element = ({ onSuccess }) => {
+  const videoRef = useRef<HTMLVideoElement>(null!);
   const [result, setResult] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const codeReaderRef = useRef<BrowserMultiFormatReader>(null);
+  const codeReaderRef = useRef<BrowserMultiFormatReader>(null!);
   console.log(' scanned data - > ', result)
   useEffect(() => {
     const codeReader = new BrowserMultiFormatReader();
@@ -70,25 +72,33 @@ const QRScanner: ({ onSuccess }: { onSuccess: any }) => JSX.Element = ({ onSucce
   }, [result]);
 
   return (
-    <div>
-      <h2>QR Code Scanner</h2>
+    <Flex
+      justifyContent='center'
+      position='relative'
+    >
+      <Image
+        src={ scanFrame }
+      />
       <video
-        ref={videoRef}
-        style={{width: '100%', maxWidth: 400, border: '1px solid #ccc'}}
+        ref={ videoRef }
+        style={
+          {
+            width: '15rem',
+            height: '16rem',
+            position: 'absolute',
+            top: '8rem',
+            left: 'calc(50% - 7rem)'
+          }
+        }
         autoPlay
         muted
       />
-      {result && (
-        <p style={{color: 'green'}}>
-          ✅ QR Code detected: <strong>{result}</strong>
+      { error && (
+        <p style={ { color: 'red' } }>
+          ❌ Error: <strong>{ error }</strong>
         </p>
-      )}
-      {error && (
-        <p style={{color: 'red'}}>
-          ❌ Error: <strong>{error}</strong>
-        </p>
-      )}
-    </div>
+      ) }
+    </Flex>
   );
 };
 

@@ -38,12 +38,11 @@ export const RouterTransition = (
         variants={ variants }
         transition={ pageTransition }
         style={ {
-          paddingTop: '7.2rem',
           paddingBottom: 0,
           minHeight: '0',
-          height: '100%',
+          height: '100vh',
           display: 'flex',
-          position: "relative"
+          position: "relative",
         } }
       >
         { children }

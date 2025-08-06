@@ -2,7 +2,7 @@ export default {
   global: (props: any) => ({
     ':root': {
       '--header-height': '6rem',
-      '--sidebar-width': '24.8rem'
+      '--sidebar-width': '24.8rem',
     },
     html: {
       fontSize: '10px',
@@ -17,11 +17,13 @@ export default {
       boxSizing: 'border-box'
     },
     body: {
-      background: 'gray.900',
-      height: '100dvh',
+      height: '100vh',
       overflow: 'hidden',
       display: 'flex',
       flexDirection: 'column'
+    },
+    main: {
+      backgroundColor: 'gray.120'
     },
     '#chakra-toast-manager-top-right': {
       top: '6rem !important'
@@ -73,6 +75,9 @@ export default {
     '.prevent_rtl': {
       direction: 'ltr',
       textAlign: 'left'
+    },
+    th: {
+      fontSize: '1.4rem',
     }
   })
 }

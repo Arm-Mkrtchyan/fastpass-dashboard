@@ -7,10 +7,10 @@ export default defineStyleConfig({
     base: {
       content: {
         border: '1px solid',
-        borderColor: 'gray.600',
+        borderColor: 'gray.150',
         boxShadow: 'none',
         borderRadius: '1.2rem',
-        bgColor: 'gray.850',
+        bgColor: 'white',
         p: '1.6rem',
         display: 'flex',
         flexDirection: 'column',
